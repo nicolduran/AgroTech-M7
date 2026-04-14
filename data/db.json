@@ -1,0 +1,13 @@
+[
+  { "id": 1, "nombre": "Sensor de Humedad Suelo V3", "precio": 45000, "categoria": "Sensores", "imagen": "https://placeholder.com" },
+  { "id": 2, "nombre": "Dron de Fumigación Agras T30", "precio": 12500000, "categoria": "Drones", "imagen": "https://placeholder.com" },
+  { "id": 3, "nombre": "Estación Meteorológica Pro", "precio": 350000, "categoria": "Monitoreo", "imagen": "https://placeholder.com" },
+  { "id": 4, "nombre": "Controlador de Riego WiFi", "precio": 85000, "categoria": "Riego", "imagen": "https://placeholder.com" },
+  { "id": 5, "nombre": "Cámara Multiespectral N-1", "precio": 1200000, "categoria": "Drones", "imagen": "https://placeholder.com" },
+  { "id": 6, "nombre": "Válvula Solenoide Inteligente", "precio": 25000, "categoria": "Riego", "imagen": "https://placeholder.com" },
+  { "id": 7, "nombre": "Software de Gestión CampoPlus", "precio": 15000, "categoria": "Software", "imagen": "https://placeholder.com" },
+  { "id": 8, "nombre": "Kit Solar para Sensores", "precio": 60000, "categoria": "Energía", "imagen": "https://placeholder.com" },
+  { "id": 9, "nombre": "Rastreador GPS Maquinaria", "precio": 45000, "categoria": "Monitoreo", "imagen": "https://placeholder.com" },
+  { "id": 10, "nombre": "Analizador de NPK Portátil", "precio": 220000, "categoria": "Sensores", "imagen": "https://placeholder.com" }
+]
+const res = await fetch('../data/db.json');
