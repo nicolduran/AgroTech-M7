@@ -1,18 +1,23 @@
 <template>
-  <div id="app-container">
-    <Header /> <!-- Tu encabezado de AgroTech -->
-    <ProductList /> <!-- Tu galería de productos -->
-  </div>
+  <v-app>
+    <v-main>
+      <HelloWorld/>
+    </v-main>
+  </v-app>
 </template>
 
 <script>
-import Header from './components/Header.vue'
-import ProductList from './views/ProductList.vue'
+import HelloWorld from './components/HelloWorld.vue'
 
 export default {
+  name: 'App',
+
   components: {
-    Header,
-    ProductList
-  }
+    HelloWorld,
+  },
+
+  data: () => ({
+    //
+  }),
 }
 </script>

@@ -1,5 +1,12 @@
 import { createApp } from 'vue'
-import App from './App.vue' // Importa el componente raíz
-import './assets/style.css' // Enlaza tus estilos globales
+import App from './App.vue'
+import store from './store'
+import vuetify from './plugins/vuetify'
+import { loadFonts } from './plugins/webfontloader'
 
-createApp(App).mount('#app') // Busca el id="app" en el HTML
+loadFonts()
+
+createApp(App)
+  .use(store)
+  .use(vuetify)
+  .mount('#app')
