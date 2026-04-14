@@ -1,23 +1,27 @@
 <template>
-  <v-app>
-    <v-main>
-      <HelloWorld/>
+  <v-app theme="dark"> <!-- 'theme="dark"' aplica el modo oscuro de Vuetify -->
+    <Header />
+    
+    <v-main> <!-- 'v-main' calcula automáticamente el espacio de la Navbar -->
+      <v-container>
+        <ProductList />
+      </v-container>
     </v-main>
+
+    <Footer />
   </v-app>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
+import Header from './components/Header.vue'
+import Footer from './components/Footer.vue'
+import ProductList from './views/ProductList.vue'
 
 export default {
-  name: 'App',
-
   components: {
-    HelloWorld,
-  },
-
-  data: () => ({
-    //
-  }),
+    Header,
+    ProductList,
+    Footer
+  }
 }
 </script>
