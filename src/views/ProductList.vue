@@ -1,57 +1,82 @@
 <template>
-  <div class="gallery-container">
-    <!-- Requerimiento Lección 2: Gestión de carga -->
-    <v-row v-if="cargando" justify="center" align="center" style="min-height: 400px;">
-      <v-progress-circular indeterminate color="blue" size="64"></v-progress-circular>
-      <p class="ml-4">Cargando catálogo tecnológico...</p>
+  <v-container>
+    <h2 class="text-h4 mb-6 text-blue-lighten-2">Catálogo AgroTech</h2>
+
+    <!-- FILTRO POR CATEGORÍA (Requerimiento Lección 2) -->
+    <v-row class="mb-6">
+      <v-col cols="12" sm="6" md="4">
+        <v-select
+          v-model="categoriaSeleccionada"
+          :items="categorias"
+          label="Filtrar por categoría"
+          variant="outlined"
+          color="blue"
+          density="comfortable"
+          clearable
+        ></v-select>
+      </v-col>
     </v-row>
 
-    <!-- Requerimiento Lección 2: Gestión de errores -->
-    <v-alert v-else-if="error" type="error" variant="tonal" class="ma-10">
-      {{ error }}
-    </v-alert>
+    <!-- Estados de Carga y Error -->
+    <v-row v-if="cargando" justify="center" align="center" style="min-height: 200px;">
+      <v-progress-circular indeterminate color="blue"></v-progress-circular>
+    </v-row>
 
-    <!-- Galería de Productos -->
+    <v-alert v-else-if="error" type="error" variant="tonal">{{ error }}</v-alert>
+
+    <!-- Galería Filtrada -->
     <div v-else class="gallery">
       <ProductCard 
-        v-for="item in productos" 
+        v-for="item in productosFiltrados" 
         :key="item.id" 
         :producto="item" 
       />
     </div>
-  </div>
+
+    <!-- Mensaje si no hay resultados -->
+    <v-alert v-if="productosFiltrados.length === 0 && !cargando" type="info" variant="text">
+      No hay productos disponibles en esta categoría tecnológica.
+    </v-alert>
+  </v-container>
 </template>
 
 <script>
 import ProductCard from '../components/ProductCard.vue'
-import axios from 'axios' // Importamos la librería instalada
+import axios from 'axios'
 
 export default {
   components: { ProductCard },
   data() {
     return {
-      productos: [],    // Lista vacía al inicio
-      cargando: true,   // Variable de control de carga
-      error: null       // Variable de control de error
+      productos: [],
+      categoriaSeleccionada: null, // Almacena el filtro actual
+      cargando: true,
+      error: null,
+      // Lista de categorías para el selector
+      categorias: ['Drones', 'Sensores', 'Riego', 'Software', 'Monitoreo', 'Energía']
     }
   },
-  // IMPLEMENTACIÓN LECCIÓN 1: Ciclo de vida
+  computed: {
+    // LÓGICA DE FILTRADO (Lección 2)
+    productosFiltrados() {
+      if (!this.categoriaSeleccionada) {
+        return this.productos; // Si no hay filtro, muestra todos
+      }
+      return this.productos.filter(p => p.categoria === this.categoriaSeleccionada);
+    }
+  },
   mounted() {
     this.obtenerProductos();
   },
   methods: {
-    // IMPLEMENTACIÓN LECCIÓN 2: Consumo de datos con Axios
     async obtenerProductos() {
       try {
         this.cargando = true;
-        // Buscamos el archivo que creamos en el Paso 1
         const respuesta = await axios.get('/productos.json');
         this.productos = respuesta.data;
       } catch (err) {
-        this.error = "No se pudo conectar con la base de datos de AgroTech. Verifique su conexión.";
-        console.error("Detalle del error:", err);
+        this.error = "Error al conectar con la base de datos.";
       } finally {
-        // Quitamos el spinner de carga pase lo que pase
         this.cargando = false;
       }
     }
@@ -64,6 +89,5 @@ export default {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 25px;
-  padding: 40px 0;
 }
 </style>
